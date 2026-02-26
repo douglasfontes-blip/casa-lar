@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Casa Lar — Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 h-screen flex items-center justify-center">
+    <div class="w-full max-w-md bg-white shadow-md rounded-lg p-6">
+      <h1 class="text-2xl font-semibold mb-4 text-center text-slate-700">Painel Casa Lar</h1>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm text-slate-600">Usuário</label>
+          <input name="username" required class="w-full mt-1 p-2 border rounded" />
+        </div>
+        <div>
+          <label class="block text-sm text-slate-600">Senha</label>
+          <input name="password" type="password" required class="w-full mt-1 p-2 border rounded" />
+        </div>
+        <div>
+          <button class="w-full bg-indigo-600 text-white p-2 rounded hover:bg-indigo-700">Entrar</button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = new FormData(e.target);
+        const body = { username: form.get('username'), password: form.get('password') };
+        const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (res.ok) location.href = '/dashboard.html';
+        else alert('Credenciais inválidas');
+      });
+    </script>
+  </body>
+</html>

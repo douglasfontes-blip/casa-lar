@@ -1,0 +1,24 @@
+/* Estilos adicionais + modo escuro simples */
+:root{
+	--bg: #f8fafc;
+	--panel: #ffffff;
+	--text: #0f172a;
+	--muted: #475569;
+}
+body { background: var(--bg); color: var(--text); }
+.panel { background: var(--panel); }
+.muted { color: var(--muted); }
+
+/* modo escuro */
+body.dark{
+	--bg: #0b1220;
+	--panel: #071024;
+	--text: #e6eef8;
+	--muted: #9fb3d1;
+}
+
+/* garantir que elementos com classes utilitárias também se adaptem */
+.dark .bg-white { background-color: var(--panel) !important; }
+.dark .text-slate-600 { color: var(--muted) !important; }
+.dark .bg-slate-50 { background-color: var(--bg) !important; }
+

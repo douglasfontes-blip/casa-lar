@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Casa Lar — Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body class="bg-slate-50 min-h-screen">
+    <div class="flex">
+      <aside class="w-64 bg-white h-screen shadow p-4 fixed">
+        <h2 class="text-xl font-bold mb-4">Casa Lar</h2>
+        <nav class="space-y-2">
+          <a href="#top" class="block p-2 rounded hover:bg-slate-100">Dashboard</a>
+          <a href="#children" class="block p-2 rounded hover:bg-slate-100">Crianças</a>
+          <a href="#normas" class="block p-2 rounded hover:bg-slate-100">Normas</a>
+          <a href="#educadores" class="block p-2 rounded hover:bg-slate-100">Educadores</a>
+          <a id="logoutBtn" href="#" class="block p-2 rounded text-red-600 hover:bg-slate-100">Sair</a>
+        </nav>
+      </aside>
+
+      <main id="top" class="ml-64 flex-1 p-8">
+        <header class="mb-6 flex items-center justify-between">
+          <h1 class="text-3xl font-semibold">Dashboard</h1>
+          <div class="flex items-center gap-3">
+            <button id="toggleDarkBtn" class="bg-slate-200 text-slate-800 px-3 py-2 rounded">Modo Escuro</button>
+            <button id="openRegistroBtn" class="bg-emerald-500 text-white px-4 py-2 rounded hover:shadow">Novo Registro</button>
+            <button id="deleteAllBtn" class="bg-red-500 text-white px-3 py-2 rounded">Apagar todos registros</button>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-3 gap-4 mb-6">
+          <div class="bg-white p-4 rounded shadow">Total crianças<br><span id="totalCriancas" class="text-2xl font-bold">0</span></div>
+          <div class="bg-white p-4 rounded shadow">Total educadores<br><span id="totalEducadores" class="text-2xl font-bold">0</span></div>
+          <div class="bg-white p-4 rounded shadow">Total registros<br><span id="totalRegistros" class="text-2xl font-bold">0</span></div>
+        </section>
+
+        <section class="bg-white p-4 rounded shadow mb-6">
+          <h2 class="font-semibold mb-2">Ranking</h2>
+          <ol id="ranking" class="list-decimal pl-6 space-y-2"></ol>
+        </section>
+
+        <section class="bg-white p-4 rounded shadow mb-6">
+          <h2 class="font-semibold mb-4">Gráfico de Pontuação</h2>
+          <canvas id="chartPoints"></canvas>
+        </section>
+
+        <section id="children" class="bg-white p-4 rounded shadow mb-6">
+          <h2 class="font-semibold mb-2">Crianças</h2>
+          <div id="childrenList"></div>
+        </section>
+
+        <section id="normas" class="bg-white p-4 rounded shadow mb-6">
+          <h2 class="font-semibold mb-2">Normas</h2>
+          <div id="normasList">Carregando...</div>
+        </section>
+
+        <section id="educadores" class="bg-white p-4 rounded shadow">
+          <h2 class="font-semibold mb-2">Educadores</h2>
+          <div id="educadoresList">Carregando...</div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Novo Registro -->
+    <div id="registroModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div class="bg-white w-full max-w-2xl p-6 rounded shadow">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-semibold">Novo Registro</h3>
+          <button id="registroClose" class="text-slate-500">Fechar</button>
+        </div>
+        <form id="registroForm" class="space-y-4">
+          <div>
+            <label class="block text-sm text-slate-600 mb-2">Crianças</label>
+            <div class="mb-2">
+              <label class="block text-sm text-slate-600">Selecionar por IDs (ex: 1,2,3)</label>
+              <input id="registroChildrenText" type="text" placeholder="IDs separados por vírgula" class="w-full p-2 border rounded" />
+              <div class="text-xs text-slate-500 mt-1">Você pode informar IDs separados por vírgula ou usar as checkboxes abaixo.</div>
+            </div>
+            <div id="registroChildren" class="p-2 border rounded max-h-40 overflow-auto"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-sm text-slate-600">Norma</label>
+              <select id="registroNorma" name="norma" class="w-full p-2 border rounded"></select>
+            </div>
+            <div>
+              <label class="block text-sm text-slate-600">Quantidade</label>
+              <input name="qtd" type="number" min="1" value="1" class="w-full p-2 border rounded" />
+            </div>
+            <div>
+              <label class="block text-sm text-slate-600">Educador</label>
+              <select id="registroEducador" name="educador" class="w-full p-2 border rounded"></select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-slate-600 mb-2">Dias</label>
+            <div class="flex gap-2">
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="seg">Seg</label>
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="ter">Ter</label>
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="qua">Qua</label>
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="qui">Qui</label>
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="sex">Sex</label>
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="sab">Sab</label>
+              <label class="inline-flex items-center"><input type="checkbox" name="dias" value="dom">Dom</label>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded">Confirmar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Histórico -->
+    <div id="historyModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div class="bg-white w-full max-w-2xl p-6 rounded shadow">
+        <div class="flex justify-between items-center mb-4">
+          <h3 id="historyTitle" class="text-xl font-semibold">Histórico</h3>
+          <button id="historyClose" class="text-slate-500">Fechar</button>
+        </div>
+        <div id="historyList" class="max-h-72 overflow-auto border rounded"></div>
+      </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

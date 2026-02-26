@@ -1,0 +1,278 @@
+{
+  "CRIANCAS": {
+    "1": {
+      "nome": "Yan",
+      "cor": "#1e3a8a",
+      "nomeCor": "Azul Escuro",
+      "pontos": 196,
+      "historico": [],
+      "pontuacoes": {
+        "semana1": {
+          "pontos": 49
+        },
+        "semana2": {
+          "pontos": 51
+        },
+        "semana3": {
+          "pontos": 51
+        },
+        "semana4": {
+          "pontos": 45
+        }
+      }
+    },
+    "2": {
+      "nome": "Neemias",
+      "cor": "#60a5fa",
+      "nomeCor": "Azul Claro",
+      "pontos": 175,
+      "historico": [],
+      "pontuacoes": {
+        "semana1": {
+          "pontos": 45
+        },
+        "semana2": {
+          "pontos": 61
+        },
+        "semana3": {
+          "pontos": 45
+        },
+        "semana4": {
+          "pontos": 24
+        }
+      }
+    },
+    "3": {
+      "nome": "Isaqueu",
+      "cor": "#16a34a",
+      "nomeCor": "Verde",
+      "pontos": -3,
+      "historico": [],
+      "pontuacoes": {
+        "semana1": {
+          "pontos": 44
+        },
+        "semana2": {
+          "pontos": -2
+        },
+        "semana3": {
+          "pontos": -20
+        },
+        "semana4": {
+          "pontos": -25
+        }
+      }
+    },
+    "4": {
+      "nome": "Kauan",
+      "cor": "#ea580c",
+      "nomeCor": "Laranja",
+      "pontos": 175,
+      "historico": [],
+      "pontuacoes": {
+        "semana1": {
+          "pontos": 45
+        },
+        "semana2": {
+          "pontos": 50
+        },
+        "semana3": {
+          "pontos": 46
+        },
+        "semana4": {
+          "pontos": 34
+        }
+      }
+    },
+    "6": {
+      "nome": "Henglesiano",
+      "cor": "#ffffff",
+      "nomeCor": "Branco",
+      "pontos": 92,
+      "historico": [],
+      "pontuacoes": {
+        "semana1": {
+          "pontos": 52
+        },
+        "semana2": {
+          "pontos": 43
+        },
+        "semana3": {
+          "pontos": -26
+        },
+        "semana4": {
+          "pontos": 23
+        }
+      }
+    }
+  },
+  "EDUCADORES": {
+    "1": "Adm"
+  },
+  "NORMAS": {
+    "1": {
+      "descricao": "Tarefas diárias",
+      "pontos": 1
+    },
+    "2": {
+      "descricao": "Tarefas com correção",
+      "pontos": -1
+    },
+    "3": {
+      "descricao": "Não fez a tarefa",
+      "pontos": -10
+    },
+    "4": {
+      "descricao": "Tarefas fora da tabela",
+      "pontos": 1
+    },
+    "5": {
+      "descricao": "Escovar dentes",
+      "pontos": 1
+    },
+    "6": {
+      "descricao": "Lavar meias",
+      "pontos": 1
+    },
+    "7": {
+      "descricao": "Banho",
+      "pontos": 1
+    },
+    "8": {
+      "descricao": "Lavar cueca no banho",
+      "pontos": 1
+    },
+    "9": {
+      "descricao": "Arrumação camas",
+      "pontos": -1
+    },
+    "10": {
+      "descricao": "Arrumação armário",
+      "pontos": -1
+    },
+    "11": {
+      "descricao": "Objetos utilizados não guardados",
+      "pontos": -1
+    },
+    "12": {
+      "descricao": "Cortar unhas",
+      "pontos": -1
+    },
+    "13": {
+      "descricao": "Lavagem utensílios",
+      "pontos": -1
+    },
+    "14": {
+      "descricao": "Roupas no banheiro",
+      "pontos": -1
+    },
+    "15": {
+      "descricao": "Cumprir compromissos agendados",
+      "pontos": -10
+    },
+    "16": {
+      "descricao": "Cumprir com horários pré-definidos",
+      "pontos": -1
+    },
+    "17": {
+      "descricao": "Fazendo atividade suspensa",
+      "pontos": -10
+    },
+    "18": {
+      "descricao": "Conivente com atividade suspensa",
+      "pontos": -3
+    },
+    "19": {
+      "descricao": "Descarga/Papel no cesto",
+      "pontos": -10
+    },
+    "20": {
+      "descricao": "Alimentos fora do refeitório",
+      "pontos": -1
+    },
+    "21": {
+      "descricao": "Apelido/Bulling",
+      "pontos": -5
+    },
+    "22": {
+      "descricao": "Não entregar correspondência",
+      "pontos": -10
+    },
+    "23": {
+      "descricao": "Palavras de calão",
+      "pontos": -5
+    },
+    "24": {
+      "descricao": "Televisão após 17:00 sem banho",
+      "pontos": -1
+    },
+    "25": {
+      "descricao": "Desperdício de alimento",
+      "pontos": -1
+    },
+    "26": {
+      "descricao": "Trazer objetos",
+      "pontos": -20
+    },
+    "27": {
+      "descricao": "Portar-se incorretamente",
+      "pontos": -1
+    },
+    "28": {
+      "descricao": "Usar o que não pertence",
+      "pontos": -10
+    },
+    "29": {
+      "descricao": "Desrespeito",
+      "pontos": -1
+    },
+    "30": {
+      "descricao": "Entrar na cozinha externa sem permissão",
+      "pontos": -2
+    },
+    "31": {
+      "descricao": "Mexer na boutique/dispensa",
+      "pontos": -1
+    },
+    "32": {
+      "descricao": "Mexer em doações",
+      "pontos": -1
+    },
+    "33": {
+      "descricao": "Ocorrência escolar",
+      "pontos": -5
+    },
+    "34": {
+      "descricao": "Suspensão escolar/laboral",
+      "pontos": -10
+    },
+    "35": {
+      "descricao": "Uso de acessórios proibidos",
+      "pontos": -20
+    },
+    "36": {
+      "descricao": "Sair sem autorização",
+      "pontos": -100
+    },
+    "37": {
+      "descricao": "Pegar o que não pertence",
+      "pontos": -100
+    },
+    "38": {
+      "descricao": "Uso/porte de drogas",
+      "pontos": -100
+    },
+    "39": {
+      "descricao": "Entrada no quarto da coordenação/depósito",
+      "pontos": -70
+    },
+    "40": {
+      "descricao": "Créditos não relacionados nas normas",
+      "pontos": 1
+    },
+    "41": {
+      "descricao": "Débitos não relacionados nas normas",
+      "pontos": -1
+    }
+  }
+}
